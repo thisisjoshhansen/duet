@@ -8,3 +8,11 @@
   height: 100vh;
   height: 100lvh;
 }
+
+/* Below PatternFly's desktop breakpoint the login card runs edge to edge.
+   Give it some room so the background shows on both sides. */
+@media (max-width: 74.999rem) {
+  .pf-v6-c-login__container.pf-v6-c-login__container {
+    padding-inline: var(--pf-t--global--spacer--md);
+  }
+}
