@@ -24,9 +24,14 @@ export function useFitText<T extends HTMLElement>(fraction = 0.9) {
     }
 
     fit()
+    // Web fonts change the text's width once they arrive, so measure again.
     document.fonts?.ready.then(fit)
+    document.fonts?.addEventListener('loadingdone', fit)
     window.addEventListener('resize', fit)
-    return () => window.removeEventListener('resize', fit)
+    return () => {
+      document.fonts?.removeEventListener('loadingdone', fit)
+      window.removeEventListener('resize', fit)
+    }
   }, [fraction])
 
   return ref

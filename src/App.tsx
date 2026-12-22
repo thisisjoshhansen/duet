@@ -6,7 +6,7 @@ export default function App() {
   return (
     <main className="stage">
       <h1 ref={ref} className="headline">
-        Hello <em>Duet</em> World
+        Hello <span className="duet">Duet</span> World
       </h1>
     </main>
   )
