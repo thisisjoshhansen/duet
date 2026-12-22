@@ -16,3 +16,20 @@
     padding-inline: var(--pf-t--global--spacer--md);
   }
 }
+
+/* On wide screens PatternFly puts the card in a two-column grid with the
+   footer text beside it. Keep the phone layout instead: one centered card
+   with the footer line under it. */
+@media (min-width: 75rem) {
+  .pf-v6-c-login.pf-v6-c-login {
+    --pf-v6-c-login__main--MarginBlockEnd: var(--pf-t--global--spacer--lg);
+  }
+  .pf-v6-c-login__container.pf-v6-c-login__container {
+    display: block;
+    max-width: 31.25rem;
+    padding-inline: 0;
+  }
+  .pf-v6-c-login__header.pf-v6-c-login__header {
+    margin-block-start: 0;
+  }
+}
