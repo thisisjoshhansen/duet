@@ -10,6 +10,7 @@ import {
   LoginPage,
   TextInput,
 } from '@patternfly/react-core'
+import loginBackground from '@patternfly/react-core/dist/styles/assets/images/PF-Bkg-Generic-Light.svg'
 
 export default function App() {
   const [email, setEmail] = useState('')
@@ -24,6 +25,7 @@ export default function App() {
 
   return (
     <LoginPage
+      backgroundImgSrc={loginBackground}
       loginTitle="Log in to Duet"
       loginSubtitle="Enter your email and password"
       textContent="A UI trial built with PatternFly."
