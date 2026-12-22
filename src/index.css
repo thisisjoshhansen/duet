@@ -1,0 +1,10 @@
+/* PatternFly places its background image in the bottom-right corner at up to
+   600px wide. Stretch it to fill the screen instead. The layer is already
+   position: fixed, so it stays put while the page scrolls. 100lvh keeps it
+   tall enough on phones when the address bar slides away, so it never jumps. */
+.pf-v6-c-background-image.pf-v6-c-background-image {
+  --pf-v6-c-background-image--BackgroundSize: cover;
+  --pf-v6-c-background-image--BackgroundPosition: center;
+  height: 100vh;
+  height: 100lvh;
+}
