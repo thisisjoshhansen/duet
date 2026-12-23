@@ -40,3 +40,16 @@
     display: none;
   }
 }
+
+/* Theme picker floats in the top-right corner of every page. */
+.theme-picker {
+  position: fixed;
+  inset-block-start: var(--pf-t--global--spacer--md);
+  inset-inline-end: var(--pf-t--global--spacer--md);
+  z-index: var(--pf-t--global--z-index--2xl, 1000);
+}
+
+/* Keep the showcase masthead's Log out button clear of the picker. */
+.masthead-content {
+  padding-inline-end: var(--pf-t--global--spacer--3xl);
+}

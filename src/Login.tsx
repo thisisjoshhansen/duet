@@ -10,13 +10,19 @@ import {
   LoginPage,
   TextInput,
 } from '@patternfly/react-core'
-import loginBackground from '@patternfly/react-core/dist/styles/assets/images/PF-Bkg-Generic-Light.svg'
+import pfLight from '@patternfly/react-core/dist/styles/assets/images/PF-Bkg-Generic-Light.svg'
+import pfDark from '@patternfly/react-core/dist/styles/assets/images/PF-Bkg-Generic-Dark.svg'
+import feltLight from '@patternfly/react-core/dist/styles/assets/images/Felt-Bkg-Generic-Light.svg'
+import feltDark from '@patternfly/react-core/dist/styles/assets/images/Felt-Bkg-Generic-Dark.svg'
 
 type LoginProps = {
   onLogin: (email: string) => void
+  isDark: boolean
+  isFelt: boolean
 }
 
-export default function Login({ onLogin }: LoginProps) {
+export default function Login({ onLogin, isDark, isFelt }: LoginProps) {
+  const background = isFelt ? (isDark ? feltDark : feltLight) : isDark ? pfDark : pfLight
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [submitted, setSubmitted] = useState(false)
@@ -33,7 +39,7 @@ export default function Login({ onLogin }: LoginProps) {
 
   return (
     <LoginPage
-      backgroundImgSrc={loginBackground}
+      backgroundImgSrc={background}
       loginTitle="Log in to Duet"
       loginSubtitle="Enter your email and password"
       textContent="A UI trial built with PatternFly."

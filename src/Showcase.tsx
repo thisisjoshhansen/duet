@@ -167,7 +167,7 @@ export default function Showcase({ user, onLogout }: ShowcaseProps) {
           </MastheadLogo>
         </MastheadBrand>
       </MastheadMain>
-      <MastheadContent>
+      <MastheadContent className="masthead-content">
         <Flex
           justifyContent={{ default: 'justifyContentFlexEnd' }}
           alignItems={{ default: 'alignItemsCenter' }}
