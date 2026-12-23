@@ -53,3 +53,16 @@
 .masthead-content {
   padding-inline-end: var(--pf-t--global--spacer--3xl);
 }
+
+/* Space between the tab bar and the cards in each tab. */
+.tab-panel {
+  padding-block-start: var(--pf-t--global--spacer--lg);
+}
+
+/* Below PatternFly's desktop layout the card sits near the top of the
+   screen. Start it lower so the floating theme picker doesn't overlap it. */
+@media (max-width: 74.999rem) {
+  .pf-v6-c-login.pf-v6-c-login {
+    --pf-v6-c-login--PaddingBlockStart: var(--pf-t--global--spacer--4xl, 5rem);
+  }
+}
