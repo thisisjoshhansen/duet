@@ -33,3 +33,10 @@
     margin-block-start: 0;
   }
 }
+
+/* Showcase page: hide the signed-in name in the masthead on phones. */
+@media (max-width: 47.999rem) {
+  .masthead-user {
+    display: none;
+  }
+}
