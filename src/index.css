@@ -66,3 +66,33 @@
     --pf-v6-c-login--PaddingBlockStart: var(--pf-t--global--spacer--4xl, 5rem);
   }
 }
+
+/* Tab style picker: its own row on smaller screens, floating to the right of
+   the tab bar on wide ones. */
+.tabs-wrap {
+  position: relative;
+}
+.tab-variants {
+  margin-block-end: var(--pf-t--global--spacer--md);
+}
+@media (min-width: 80rem) {
+  .tab-variants {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    z-index: 1;
+    margin-block-end: 0;
+  }
+  /* Keep the horizontal tab bar clear of the picker. */
+  .tabs-wrap:not(.is-vertical) > .pf-v6-c-tabs {
+    padding-inline-end: var(--tab-variants-width, 32rem);
+  }
+  /* Vertical tabs put content beside the list, so leave room above it. */
+  .tabs-wrap.is-vertical .tab-panel {
+    padding-block-start: var(--pf-t--global--spacer--3xl);
+  }
+}
+/* Vertical tabs: give the content side some room from the tab list. */
+.tabs-wrap.is-vertical .tab-panel {
+  padding-inline-start: var(--pf-t--global--spacer--lg);
+}

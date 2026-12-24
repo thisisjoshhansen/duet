@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   AboutModal,
   ActionList,
@@ -89,6 +89,17 @@ const sections = [
 
 type SectionId = (typeof sections)[number][0]
 
+type TabVariant = 'default' | 'box' | 'box-secondary' | 'filled' | 'subtab' | 'vertical'
+
+const tabVariants: [TabVariant, string][] = [
+  ['default', 'Default'],
+  ['box', 'Box'],
+  ['box-secondary', 'Box light'],
+  ['filled', 'Filled'],
+  ['subtab', 'Subtab'],
+  ['vertical', 'Vertical'],
+]
+
 type TabKey = 'status' | 'actions' | 'forms' | 'navigation' | 'data' | 'overlays'
 
 const tabFor: Record<SectionId, TabKey> = {
@@ -136,6 +147,20 @@ const people = [
 export default function Showcase({ user, onLogout }: ShowcaseProps) {
   const [activeNav, setActiveNav] = useState<SectionId>('tabs')
   const [activeTab, setActiveTab] = useState<TabKey>('status')
+  const [tabVariant, setTabVariant] = useState<TabVariant>('box')
+  const tabsWrapRef = useRef<HTMLDivElement>(null)
+
+  // Keep the tab bar's right padding equal to the picker's width.
+  useEffect(() => {
+    const wrap = tabsWrapRef.current
+    const picker = wrap?.querySelector<HTMLElement>('.tab-variants')
+    if (!wrap || !picker) return
+    const observer = new ResizeObserver(() => {
+      wrap.style.setProperty('--tab-variants-width', `calc(${picker.offsetWidth}px + var(--pf-t--global--spacer--md))`)
+    })
+    observer.observe(picker)
+    return () => observer.disconnect()
+  }, [])
   const [aboutOpen, setAboutOpen] = useState(false)
   const [alerts, setAlerts] = useState([
     { key: 1, variant: 'success' as const, title: 'Settings saved' },
@@ -236,12 +261,28 @@ export default function Showcase({ user, onLogout }: ShowcaseProps) {
         </Content>
       </PageSection>
       <PageSection>
+        <div ref={tabsWrapRef} className={`tabs-wrap${tabVariant === 'vertical' ? ' is-vertical' : ''}`}>
+        <ToggleGroup aria-label="Tab style" className="tab-variants" isCompact>
+          {tabVariants.map(([value, label]) => (
+            <ToggleGroupItem
+              key={value}
+              text={label}
+              buttonId={`tab-variant-${value}`}
+              isSelected={tabVariant === value}
+              onChange={() => setTabVariant(value)}
+            />
+          ))}
+        </ToggleGroup>
         <Tabs
           id="tabs"
           activeKey={activeTab}
           onSelect={(_event, key) => setActiveTab(key as TabKey)}
           aria-label="Component groups"
-          isBox
+          isBox={tabVariant === 'box' || tabVariant === 'box-secondary'}
+          variant={tabVariant === 'box-secondary' ? 'secondary' : 'default'}
+          isFilled={tabVariant === 'filled'}
+          isSubtab={tabVariant === 'subtab'}
+          isVertical={tabVariant === 'vertical'}
         >
           <Tab eventKey="status" title={<TabTitleText>Status</TabTitleText>}>
             <Flex direction={{ default: 'column' }} gap={{ default: 'gapLg' }} className="tab-panel">
@@ -533,6 +574,7 @@ export default function Showcase({ user, onLogout }: ShowcaseProps) {
             </Flex>
           </Tab>
         </Tabs>
+        </div>
       </PageSection>
     </Page>
   )
